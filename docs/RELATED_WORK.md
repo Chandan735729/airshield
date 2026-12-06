@@ -1,7 +1,8 @@
-# AirShield: related work and expected results
+# AirShield: related work
 
-Research date: 2026-12-06. "Reported" numbers come from the sources linked below. "Estimate" means my own
-reasoning from those numbers, not a measurement. Nothing here has been measured on AirShield yet.
+Published results of comparable projects, from the sources linked in each row (retrieved 2026-12-06). These are the
+authors' own reported numbers on their own data, so they are context, not a like-for-like comparison with
+AirShield's measurements in [RESULTS.md](RESULTS.md).
 
 ## 1. Comparable projects and what they report
 
@@ -40,31 +41,3 @@ Pattern: same-dataset scores are 96 to 99.9%. On unseen recordings they fall to 
 | [Alla et al., WiSec 2024](https://researchr.org/publication/AllaOLL24) (your reference 3) | CRNN + YOLOv5 fusion; numbers not retrieved | n/a |
 
 Pattern: fusion helps most when the object is small or far, and cuts false alarms. No paper tests on genuinely unseen data.
-
-## 2. Estimates for AirShield (my reasoning, not measurements)
-
-| Component | Same-source test set | Unseen data (e.g. Svanström) | Basis |
-|---|---|---|---|
-| Video, YOLOv12-s, mAP50 | 0.85 to 0.93 | clip accuracy about 75 to 88% | Between the 79% (many classes) and 99% (narrow) YOLOv8 results; AOD-4 mixes YouTube, Anti-UAV and Roboflow images |
-| Video, weakest classes | bird and helicopter, 70 to 85% | lower | Javvanny confusion matrix |
-| Audio, AST fine-tuned, 5 classes | 95 to 98% | 80 to 92% for drone / helicopter / background | AST 96 to 98% in Berg; Fraunhofer shows the unseen drop |
-| Audio, bird and airplane | weaker than drone | uncertain | Bird audio mostly from one source; AeroSonicDB helicopter data is tiny |
-| Fusion, composed pairs | 92 to 97% | 88 to 95% | Better than either alone when one sensor misses; capped by the weaker sensor |
-| Drone alert recall | 93 to 98% | 85 to 95% | Alert fires on a strong cue from either sensor |
-| Drone false alarms | 1 to 5% | 3 to 10% | Fraunhofer FPR 1 to 5% on unseen noise |
-
-Caveat on the fusion row: public data has no synchronised video and audio for all four classes, so our fusion
-network is trained and tested on pairs composed by class from separate sources. That measures the combining logic,
-not real-world sensor agreement. State this in the report.
-
-## 3. Using existing trained models instead of training
-
-| Option | Cost | What it gives |
-|---|---|---|
-| Javvanny YOLOv8-m 4-class weights (MIT) | Download, evaluate | A working 4-class detector today; we measure it ourselves on AOD-4 and Svanström |
-| YOLOv12-s fine-tuned briefly (about 10 to 15 epochs, batch 8) | A few hours on the RTX 3050 | Matches your abstract's model; this is a time estimate, not measured |
-| AST with only the classifier head trained | About 30 to 60 minutes | 97.8% in Berg et al.; backbone already pretrained |
-| HF CRNN drone detector | Download | Drone vs not-drone only; useful as a second opinion for the drone alert |
-
-Recommended: evaluate pretrained weights first, fine-tune only where the measured gap is large, and always report
-numbers on the held-out Svanström data rather than the same-dataset split.

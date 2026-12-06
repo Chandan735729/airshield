@@ -9,11 +9,11 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from airshield.config import OBJECTS, REPORTS  # noqa: E402
+from airshield.config import OBJECTS, REPORTS, SVANSTROM  # noqa: E402
 from airshield.detectors import build_candidate  # noqa: E402
 from airshield.video import sample_frames  # noqa: E402
 
-SV = Path("C:/as_sv/Data/Video_V")
+SV = SVANSTROM / "Video_V"
 
 if __name__ == "__main__":
     name = sys.argv[1]

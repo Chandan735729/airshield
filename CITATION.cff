@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use AirShield, please cite it as below."
+title: "AirShield: Drone and Aerial Object Detection using Video and Audio"
+type: software
+authors:
+  - alias: "Chandan735729"
+repository-code: "https://github.com/Chandan735729/airshield"
+url: "https://airshield-sainichandan930941-7547s-projects.vercel.app"
+license: MIT
+keywords: [drone detection, audio-visual fusion, YOLO, OWLv2, audio spectrogram transformer, Grad-CAM]

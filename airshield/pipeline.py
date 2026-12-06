@@ -25,13 +25,17 @@ def save_jpg(path: Path, image: np.ndarray) -> str:
 
 
 def missing_models() -> list[str]:
+    """Models the deployed calibration needs that are not on disk (run scripts/download_models.py)."""
     from .audio import AST_DIR, CRNN_DIR
     from .detectors import PRETRAINED
     needed = {"audio model (AST)": AST_DIR / "model.safetensors",
               "drone sound model": CRNN_DIR / "drone_classifier_aug_mixed.pt",
-              "object detector (OWLv2)": PRETRAINED / "owlv2" / "model.safetensors",
-              "drone detector": PRETRAINED / "skyguard" / "best.pt",
               "fusion calibration": CALIBRATION}
+    routes = set(load_calibration()["video_route"].values()) if CALIBRATION.exists() else {"owlv2"}
+    if "owlv2" in routes:
+        needed["object detector (OWLv2)"] = PRETRAINED / "owlv2" / "model.safetensors"
+    for r in routes - {"owlv2"}:
+        needed[f"detector {r}"] = PRETRAINED / ("yolo12s.pt" if r == "coco_yolo12s" else f"{r}/best.pt")
     return [n for n, p in needed.items() if not p.exists()]
 
 

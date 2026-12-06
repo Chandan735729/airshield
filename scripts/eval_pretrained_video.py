@@ -1,9 +1,9 @@
 """Measure an existing detector on (1) AOD-4 test boxes and (2) unseen Svanström videos.
 
-python scripts/eval_pretrained_video.py --weights models/pretrained/javvanny/best.pt --preset javvanny
+python scripts/eval_pretrained_video.py --candidate owlv2 --only aod --out reports/aod4_owlv2.json
 
-Datasets are read through short junctions (C:\\as_aod4, C:\\as_sv) because AOD-4 file names exceed
-the Windows 260-character path limit when nested inside this project folder.
+Dataset folders come from airshield.config (override with AOD4_DIR / SVANSTROM_DIR). On Windows, short junctions
+(C:\as_aod4, C:\as_sv) avoid the 260-character path limit for AOD-4 file names.
 """
 import argparse
 import json
@@ -15,11 +15,11 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from airshield.config import OBJECTS, REPORTS  # noqa: E402
+from airshield.config import AOD4, OBJECTS, REPORTS, SVANSTROM  # noqa: E402
 from airshield.video import read_image  # noqa: E402
 
-AOD = Path("C:/as_aod4")
-SV = Path("C:/as_sv/Data/Video_V")
+AOD = AOD4
+SV = SVANSTROM / "Video_V"
 # detector class name -> AirShield class (several detector classes may map to one)
 PRESETS = {
     "javvanny": {"БПЛА коптер": "drone", "БПЛА самелет": "drone", "самолет": "airplane",

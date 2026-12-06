@@ -112,3 +112,9 @@ getJSON("/api/health").then((h) => {
   }
 });
 loadHistory();
+
+// Shareable link to a finished analysis: http://127.0.0.1:5000/#<job id>
+const linked = location.hash.slice(1);
+if (/^[0-9a-f]{32}$/.test(linked)) {
+  getJSON(`/api/jobs/${linked}`).then((job) => job.result && show(job.result)).catch(() => {});
+}

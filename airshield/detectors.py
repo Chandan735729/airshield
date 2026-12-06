@@ -49,8 +49,9 @@ class Owlv2Detector:
         from transformers import Owlv2ForObjectDetection, Owlv2Processor
 
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.dtype = torch.float16 if str(self.device).startswith("cuda") else torch.float32  # fp16 only on GPU
         self.processor = Owlv2Processor.from_pretrained(path)
-        self.model = Owlv2ForObjectDetection.from_pretrained(path, torch_dtype=torch.float16).to(self.device).eval()
+        self.model = Owlv2ForObjectDetection.from_pretrained(path, torch_dtype=self.dtype).to(self.device).eval()
         self.prompts = prompts or self.PROMPTS
         self.texts = list(self.prompts)
 
@@ -61,7 +62,7 @@ class Owlv2Detector:
         h, w = frame.shape[:2]
         image = Image.fromarray(frame[:, :, ::-1])
         inputs = self.processor(text=[self.texts], images=image, return_tensors="pt").to(self.device)
-        inputs["pixel_values"] = inputs["pixel_values"].half()
+        inputs["pixel_values"] = inputs["pixel_values"].to(self.dtype)
         outputs = self.model(**inputs)
         side = max(h, w)  # OWLv2 pads the image to a square, boxes are relative to that square
         res = self.processor.post_process_grounded_object_detection(
@@ -82,7 +83,7 @@ class Owlv2Detector:
         h, w = frame.shape[:2]
         inputs = self.processor(text=[self.texts], images=Image.fromarray(frame[:, :, ::-1]),
                                 return_tensors="pt").to(self.device)
-        inputs["pixel_values"] = inputs["pixel_values"].half()
+        inputs["pixel_values"] = inputs["pixel_values"].to(self.dtype)
         logits = self.model(**inputs).logits[0].float()  # (patches, prompts)
         cols = [i for i, t in enumerate(self.texts) if self.prompts[t] == label]
         grid = int(round(logits.shape[0] ** 0.5))

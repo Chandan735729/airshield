@@ -12,10 +12,10 @@ from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from airshield.audio import AudioAnalyzer, load_audio  # noqa: E402
-from airshield.config import REPORTS  # noqa: E402
+from airshield.config import ESC50, REPORTS, SVANSTROM  # noqa: E402
 
-SV = Path("C:/as_sv/Data/Audio")
-ESC = Path("data/extracted/esc50/ESC-50-master")
+SV = SVANSTROM / "Audio"
+ESC = ESC50
 
 
 def items():

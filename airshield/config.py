@@ -12,12 +12,19 @@ REPORTS = ROOT / "reports"
 OBJECTS = ["airplane", "bird", "drone", "helicopter"]
 CLASSES = OBJECTS + ["none"]
 
-VIDEO_WEIGHTS = MODELS / "video" / "best.pt"
-AUDIO_DIR = MODELS / "audio"
-AST_PRETRAINED = MODELS / "pretrained" / "ast"
-FUSION_WEIGHTS = MODELS / "fusion" / "fusion.pt"
-
 SAMPLE_RATE = 16000
-WINDOW_SECONDS = 5.0
-HOP_SECONDS = 2.5
-SEED = 42
+
+
+def _dataset(env: str, *candidates: Path) -> Path:
+    """Dataset folder: $ENV override, else the first candidate that exists, else the last candidate."""
+    import os
+    if os.environ.get(env):
+        return Path(os.environ[env])
+    return next((c for c in candidates if c.exists()), candidates[-1])
+
+
+# Short junction paths (e.g. C:/as_sv) avoid the Windows 260-character path limit; plain paths work elsewhere.
+_sv = sorted((EXTRACTED / "svanstrom").glob("*/Data"))
+SVANSTROM = _dataset("SVANSTROM_DIR", Path("C:/as_sv/Data"), *_sv, EXTRACTED / "svanstrom" / "Data")
+AOD4 = _dataset("AOD4_DIR", Path("C:/as_aod4"), EXTRACTED / "aod4" / "AOD 4")
+ESC50 = _dataset("ESC50_DIR", EXTRACTED / "esc50" / "ESC-50-master")
