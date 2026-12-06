@@ -1,0 +1,77 @@
+{
+  "candidate": "skyguard",
+  "covers": [
+    "drone"
+  ],
+  "aod4_test": {
+    "images": 2241,
+    "boxes": {
+      "drone": 796,
+      "bird": 821,
+      "airplane": 767,
+      "helicopter": 787
+    },
+    "per_class": {
+      "airplane": {
+        "AP50": 0.0,
+        "AP50-95": 0.0
+      },
+      "bird": {
+        "AP50": 0.0,
+        "AP50-95": 0.0
+      },
+      "drone": {
+        "AP50": 0.1568237520308438,
+        "AP50-95": 0.07621590128341241
+      },
+      "helicopter": {
+        "AP50": 0.0,
+        "AP50-95": 0.0
+      }
+    },
+    "mAP50": 0.03920593800771095,
+    "mAP50-95": 0.019053975320853102,
+    "image_level": {
+      "single_class_images": 2183,
+      "accuracy": 0.2629409070087036,
+      "classes": [
+        "airplane",
+        "bird",
+        "drone",
+        "helicopter",
+        "none"
+      ],
+      "confusion": [
+        [
+          0,
+          0,
+          490,
+          0,
+          59
+        ],
+        [
+          0,
+          0,
+          195,
+          0,
+          125
+        ],
+        [
+          0,
+          0,
+          574,
+          0,
+          168
+        ],
+        [
+          0,
+          0,
+          523,
+          0,
+          49
+        ]
+      ]
+    },
+    "seconds": 62
+  }
+}

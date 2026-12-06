@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirShield</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>AirShield</h1>
+    <p>Drone and aerial object detection from video and audio</p>
+  </header>
+  <main>
+    <div id="health" class="banner warn" hidden></div>
+
+    <section class="card">
+      <h2>Analyse a clip</h2>
+      <form id="form">
+        <label>Video, image or audio file
+          <input type="file" name="media" accept="video/*,image/*,audio/*">
+        </label>
+        <label>Separate audio recording (optional)
+          <input type="file" name="audio" accept="audio/*">
+        </label>
+        <button type="submit">Analyse</button>
+        <span id="status" role="status"></span>
+      </form>
+    </section>
+
+    <section id="result" hidden>
+      <div id="alert" class="banner" role="alert"></div>
+      <div class="card">
+        <h2 id="verdict"></h2>
+        <p id="meta" class="muted"></p>
+        <ul id="reasons"></ul>
+        <div class="columns">
+          <div><h3>Fused</h3><div id="bars-fused"></div></div>
+          <div><h3>Camera</h3><div id="bars-video"></div></div>
+          <div><h3>Microphone</h3><div id="bars-audio"></div></div>
+        </div>
+      </div>
+      <div class="card" id="visual">
+        <h2>What the camera saw</h2>
+        <video id="annotated" controls muted playsinline hidden></video>
+        <div class="columns two">
+          <figure id="fig-frame"><img id="frame" alt="Best detection frame"><figcaption>Strongest detection</figcaption></figure>
+          <figure id="fig-vcam"><img id="video-cam" alt="Grad-CAM over frame"><figcaption id="vcam-caption"></figcaption></figure>
+        </div>
+      </div>
+      <div class="card" id="sound">
+        <h2>What the microphone heard</h2>
+        <div class="columns two">
+          <figure><img id="spectrogram" alt="Spectrogram"><figcaption>Spectrogram (time left to right, pitch bottom to top)</figcaption></figure>
+          <figure><img id="audio-cam" alt="Grad-CAM over spectrogram"><figcaption id="acam-caption">Grad-CAM: warm areas influenced the audio decision</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Recent analyses</h2>
+      <table><thead><tr><th>Time</th><th>File</th><th>Result</th><th>Alert</th></tr></thead>
+        <tbody id="history"></tbody></table>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

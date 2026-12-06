@@ -1,0 +1,27 @@
+{
+  "video_threshold": {
+    "airplane": 0.15729178190231324,
+    "bird": 0.5255670070648194,
+    "drone": 0.5519267082214355,
+    "helicopter": 0.02
+  },
+  "audio_threshold": {
+    "airplane": 0.02,
+    "bird": 0.02,
+    "drone": 0.02,
+    "helicopter": 0.02
+  },
+  "video_weight": 0.5,
+  "audio_weight": 1.5,
+  "temperature": 1.4,
+  "none_bias": -1.0,
+  "min_confidence": 0.4,
+  "min_margin": 0.0,
+  "drone_alert": 0.5,
+  "video_route": {
+    "airplane": "owlv2",
+    "bird": "owlv2",
+    "drone": "owlv2",
+    "helicopter": "owlv2"
+  }
+}

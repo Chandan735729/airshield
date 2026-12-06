@@ -1,0 +1,78 @@
+{
+  "candidate": "coco_yolo12s",
+  "covers": [
+    "airplane",
+    "bird"
+  ],
+  "aod4_test": {
+    "images": 2241,
+    "boxes": {
+      "drone": 796,
+      "bird": 821,
+      "airplane": 767,
+      "helicopter": 787
+    },
+    "per_class": {
+      "airplane": {
+        "AP50": 0.5934390693358335,
+        "AP50-95": 0.36878305174148723
+      },
+      "bird": {
+        "AP50": 0.734398589193763,
+        "AP50-95": 0.35376308648560517
+      },
+      "drone": {
+        "AP50": 0.0,
+        "AP50-95": 0.0
+      },
+      "helicopter": {
+        "AP50": 0.0,
+        "AP50-95": 0.0
+      }
+    },
+    "mAP50": 0.3319594146323991,
+    "mAP50-95": 0.1806365345567731,
+    "image_level": {
+      "single_class_images": 2183,
+      "accuracy": 0.3398992212551535,
+      "classes": [
+        "airplane",
+        "bird",
+        "drone",
+        "helicopter",
+        "none"
+      ],
+      "confusion": [
+        [
+          476,
+          6,
+          0,
+          0,
+          67
+        ],
+        [
+          11,
+          266,
+          0,
+          0,
+          43
+        ],
+        [
+          120,
+          3,
+          0,
+          0,
+          619
+        ],
+        [
+          293,
+          12,
+          0,
+          0,
+          267
+        ]
+      ]
+    },
+    "seconds": 49
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "repetitions": 20,
+  "videos": 285,
+  "audio_clips": 602,
+  "held_out_summary": {
+    "accuracy": {
+      "mean": 0.7401333333333333,
+      "sd": 0.01585503775530737
+    },
+    "balanced_accuracy": {
+      "mean": 0.7403422115745661,
+      "sd": 0.015894148739579936
+    },
+    "accepted_accuracy": {
+      "mean": 0.791722865288553,
+      "sd": 0.01599715930638944
+    },
+    "flagged_for_review": {
+      "mean": 0.28554999999999997,
+      "sd": 0.031842542298001264
+    },
+    "drone_alert_recall": {
+      "mean": 0.7988246126650217,
+      "sd": 0.0925484475916981
+    },
+    "drone_strict_recall": {
+      "mean": 0.4734137707979834,
+      "sd": 0.062017501739107514
+    },
+    "drone_false_alarm_rate": {
+      "mean": 0.17588655609552414,
+      "sd": 0.05189836764558117
+    },
+    "accuracy_both": {
+      "mean": 0.7584901390973442,
+      "sd": 0.02478770283866431
+    },
+    "accuracy_video_only": {
+      "mean": 0.6644328901414956,
+      "sd": 0.03860732736964441
+    },
+    "accuracy_audio_only": {
+      "mean": 0.7489648946327033,
+      "sd": 0.022601752019494978
+    },
+    "audio_clip_accuracy": {
+      "mean": 0.7661129568106312,
+      "sd": 0.015596936337947516
+    },
+    "per_class_recall": {
+      "airplane": 0.7487607818788808,
+      "bird": 0.8529829708255703,
+      "drone": 0.6747605495264974,
+      "helicopter": 0.7471153020334738,
+      "none": 0.6780914536084082
+    },
+    "video_clip_recall_at_threshold": {
+      "airplane": 0.5486563133361357,
+      "bird": 0.5759115309977378,
+      "drone": 0.8243277652369295,
+      "helicopter": 0.8614144297633262
+    },
+    "routes_chosen": {
+      "airplane": {
+        "owlv2": 20
+      },
+      "bird": {
+        "coco_yolo12s": 1,
+        "owlv2": 19
+      },
+      "drone": {
+        "owlv2": 20
+      },
+      "helicopter": {
+        "owlv2": 20
+      }
+    }
+  }
+}

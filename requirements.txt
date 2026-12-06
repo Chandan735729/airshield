@@ -1,0 +1,21 @@
+# Install PyTorch with CUDA first:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+ultralytics>=8.3
+transformers>=4.44
+flask>=3.0
+waitress
+numpy
+scipy
+soundfile
+librosa
+opencv-python
+pandas
+pyarrow
+scikit-learn
+matplotlib
+tqdm
+pyyaml
+imageio-ffmpeg
+huggingface_hub
+requests
+pytest
