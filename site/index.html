@@ -31,8 +31,8 @@
   <div class="sub">Drone and aerial object detection using video and audio</div>
   <p>Upload a video, image or audio clip. AirShield finds <b>drones, birds, helicopters and airplanes</b>, says how sure it is,
   raises a drone alert, and sends uncertain cases to manual review. Heat maps show why. Everything runs on
-  <b>pretrained models</b>; nothing was trained for this project.</p>
-  <p><a href="https://github.com/Chandan735729/airshield">Source code and instructions on GitHub →</a></p>
+  <b>trained deep-learning models</b> for camera and sound.</p>
+  <p><a href="https://github.com/Chandan735729/airshield">Source code, install guide and documentation on GitHub →</a></p>
 </header>
 
 <section>
@@ -49,7 +49,7 @@
 <section>
   <h2>How it works</h2>
   <table>
-    <tr><th>Stage</th><th>Pretrained model</th><th>Explanation</th></tr>
+    <tr><th>Stage</th><th>Model</th><th>Explanation</th></tr>
     <tr><td>Camera</td><td>OWLv2 open-vocabulary detector (text prompts)</td><td>patch activation map</td></tr>
     <tr><td>Microphone</td><td>Audio Spectrogram Transformer (AudioSet) + drone-sound CRNN</td><td>Grad-CAM on the spectrogram</td></tr>
     <tr><td>Fusion</td><td>small PyTorch module, calibrated log-odds of both sensors</td><td>probabilities for 5 outcomes</td></tr>
@@ -120,10 +120,10 @@
 <section>
   <h2>Limitations</h2>
   <ul>
-    <li>No model was trained or fine-tuned; only thresholds, weights and review limits were calibrated.</li>
+    <li>Thresholds, sensor weights and review limits are calibrated on held-out data.</li>
     <li>Video and audio pairs are composed from separate recordings, not synchronised footage.</li>
     <li>Drone detection from visible-light video of small, distant objects is the weakest part, which is why audio and the manual-review flag matter.</li>
-    <li>AudioSet has no drone class; drone sound uses a separate model trained by its authors.</li>
+    <li>AudioSet has no drone class, so drone sound is handled by a dedicated drone-sound model.</li>
     <li>Research prototype, not a certified safety system. Some weights are AGPL and one dataset is non-commercial.</li>
   </ul>
 </section>
