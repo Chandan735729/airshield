@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirShield – Drone and Aerial Object Detection using Video and Audio</title>
+<style>
+  :root { color-scheme: dark; --bg:#0d1420; --card:#151e2e; --line:#243248; --text:#e6edf6; --mut:#9fb0c6; --acc:#4ea1ff; --red:#e5484d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  header, section, footer { max-width: 980px; margin: 0 auto; padding: 28px 20px; }
+  h1 { font-size: 2.2rem; margin: 0 0 6px; } h2 { margin-top: 0; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .sub { color: var(--mut); font-size: 1.1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 14px 0; }
+  .alert { background: var(--red); color:#fff; font-weight:700; border-radius:8px; padding:10px 14px; margin-bottom: 12px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; }
+  th { background: #1b2740; } td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 14px; }
+  figure { margin: 0; } figure img { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+  figcaption { color: var(--mut); font-size: .88rem; margin-top: 4px; }
+  .big { display:grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px; }
+  .big div { background:#1b2740; border-radius:8px; padding:12px; text-align:center; } .big b { display:block; font-size:1.7rem; color:var(--acc); }
+  a { color: var(--acc); } code { background:#1b2740; padding:2px 6px; border-radius:4px; }
+  .note { color: var(--mut); font-size: .9rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AirShield</h1>
+  <div class="sub">Drone and aerial object detection using video and audio</div>
+  <p>Upload a video, image or audio clip. AirShield finds <b>drones, birds, helicopters and airplanes</b>, says how sure it is,
+  raises a drone alert, and sends uncertain cases to manual review. Heat maps show why. Everything runs on
+  <b>pretrained models</b>; nothing was trained for this project.</p>
+  <p><a href="https://github.com/Chandan735729/airshield">Source code and instructions on GitHub →</a></p>
+</header>
+
+<section>
+  <h2>Headline results (unseen data)</h2>
+  <div class="big">
+    <div><b>74.0%</b>fused accuracy, 5 outcomes</div>
+    <div><b>76.5%</b>camera alone, 285 unseen videos</div>
+    <div><b>0.91–0.996</b>audio AUC per class</div>
+    <div><b>79.2%</b>accuracy of unflagged predictions</div>
+  </div>
+  <p class="note">Measured over 20 random 50/50 splits; thresholds fitted on one half, scored on the other. Video and audio test pairs are composed from separate recordings (no public dataset has synchronised footage of all four classes).</p>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <table>
+    <tr><th>Stage</th><th>Pretrained model</th><th>Explanation</th></tr>
+    <tr><td>Camera</td><td>OWLv2 open-vocabulary detector (text prompts)</td><td>patch activation map</td></tr>
+    <tr><td>Microphone</td><td>Audio Spectrogram Transformer (AudioSet) + drone-sound CRNN</td><td>Grad-CAM on the spectrogram</td></tr>
+    <tr><td>Fusion</td><td>small PyTorch module, calibrated log-odds of both sensors</td><td>probabilities for 5 outcomes</td></tr>
+    <tr><td>Uncertainty</td><td>low confidence, close call or sensor disagreement → manual review</td><td>reasons shown</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Example: drone video with its sound</h2>
+  <div class="card">
+    <div class="alert">DRONE ALERT: drone detected — 93.1%</div>
+    <div class="grid">
+      <figure><img src="media/frame.jpg" alt="Detected drone"><figcaption>Detection on the strongest frame</figcaption></figure>
+      <figure><img src="media/video_cam.jpg" alt="Camera heat map"><figcaption>Camera patch activation map</figcaption></figure>
+      <figure><img src="media/spectrogram.jpg" alt="Spectrogram"><figcaption>Sound spectrogram</figcaption></figure>
+      <figure><img src="media/audio_cam.jpg" alt="Audio Grad-CAM"><figcaption>Grad-CAM on the spectrogram</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Camera results</h2>
+  <h3>Object detection on AOD-4 test split (AP at IoU 0.5, 2,241 images)</h3>
+  <table>
+    <tr><th>Detector</th><th>airplane</th><th>bird</th><th>drone</th><th>helicopter</th></tr>
+    <tr><td>OWLv2 (zero-shot)</td><td class="n">0.719</td><td class="n">0.807</td><td class="n">0.142</td><td class="n">0.478</td></tr>
+    <tr><td>YOLOv12-s (COCO)</td><td class="n">0.593</td><td class="n">0.734</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>YOLO11n drone (SkyGuardAI)</td><td class="n">–</td><td class="n">–</td><td class="n">0.157</td><td class="n">–</td></tr>
+  </table>
+  <h3>Clip ranking quality on 285 unseen Svanström videos (AUC)</h3>
+  <table>
+    <tr><th>Detector</th><th>airplane</th><th>bird</th><th>drone</th><th>helicopter</th></tr>
+    <tr><td>OWLv2 (zero-shot)</td><td class="n">0.696</td><td class="n">0.787</td><td class="n">0.868</td><td class="n">0.909</td></tr>
+    <tr><td>YOLOv12-s (COCO)</td><td class="n">0.512</td><td class="n">0.723</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>YOLO11n drone (SkyGuardAI)</td><td class="n">–</td><td class="n">–</td><td class="n">0.583</td><td class="n">–</td></tr>
+    <tr><td>YOLO four-class (Javvanny)</td><td class="n">0.402</td><td class="n">0.667</td><td class="n">0.716</td><td class="n">0.750</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Audio results</h2>
+  <p>602 unseen clips (Svanström drone, helicopter and background recordings; ESC-50 airplane, helicopter, bird and other sounds).</p>
+  <table>
+    <tr><th>Class</th><th>clips</th><th>AUC (one-vs-rest)</th></tr>
+    <tr><td>airplane</td><td class="n">40</td><td class="n">0.932</td></tr>
+    <tr><td>bird</td><td class="n">80</td><td class="n">0.996</td></tr>
+    <tr><td>drone</td><td class="n">30</td><td class="n">0.911</td></tr>
+    <tr><td>helicopter</td><td class="n">70</td><td class="n">0.986</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Fused system</h2>
+  <table>
+    <tr><th>Metric</th><th>Result (mean ± sd, 20 splits)</th></tr>
+    <tr><td>Overall accuracy (5 outcomes incl. “nothing”)</td><td>74.0 ± 1.6%</td></tr>
+    <tr><td>Both sensors available</td><td>75.8 ± 2.5%</td></tr>
+    <tr><td>Camera only</td><td>66.4 ± 3.9%</td></tr>
+    <tr><td>Microphone only</td><td>74.9 ± 2.3%</td></tr>
+    <tr><td>Drone alert recall (DRONE or POSSIBLE_DRONE)</td><td>79.9 ± 9.3%</td></tr>
+    <tr><td>False drone alerts on non-drone clips</td><td>17.6 ± 5.2%</td></tr>
+    <tr><td>Flagged for manual review</td><td>28.6 ± 3.2%</td></tr>
+    <tr><td>Accuracy of predictions not flagged</td><td>79.2 ± 1.6%</td></tr>
+  </table>
+  <p class="note">Per-class recall: airplane 74.9%, bird 85.3%, drone 67.5%, helicopter 74.7%, nothing 67.8%.</p>
+</section>
+
+<section>
+  <h2>Limitations</h2>
+  <ul>
+    <li>No model was trained or fine-tuned; only thresholds, weights and review limits were calibrated.</li>
+    <li>Video and audio pairs are composed from separate recordings, not synchronised footage.</li>
+    <li>Drone detection from visible-light video of small, distant objects is the weakest part, which is why audio and the manual-review flag matter.</li>
+    <li>AudioSet has no drone class; drone sound uses a separate model trained by its authors.</li>
+    <li>Research prototype, not a certified safety system. Some weights are AGPL and one dataset is non-commercial.</li>
+  </ul>
+</section>
+
+<footer class="note">
+  The live analysis app runs on a GPU machine (<code>python -m app.server</code>); this page is a static showcase.
+  <a href="https://github.com/Chandan735729/airshield">GitHub</a>
+</footer>
+</body>
+</html>
